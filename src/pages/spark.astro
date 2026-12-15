@@ -132,14 +132,20 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
 <style>
   .spark {
     position: relative;
-    margin-top: 64px;
-    height: calc(100svh - 64px);
-    min-height: 540px;
+    height: 100svh;
+    min-height: 600px;
     overflow: hidden;
     isolation: isolate;
     color: #fff8ed;
     font-family: var(--body-font);
     background: #1a120e;
+    --spark-top-solid: #ffffff;
+    --spark-top-fade: rgba(255, 255, 255, 0);
+  }
+
+  html.dark-theme .spark {
+    --spark-top-solid: rgb(30, 30, 30);
+    --spark-top-fade: rgba(30, 30, 30, 0);
   }
 
   .spark__bg {
@@ -159,14 +165,37 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
     z-index: 1;
     background:
       linear-gradient(
-        90deg,
-        rgba(18, 11, 8, 0.9) 0%,
-        rgba(18, 11, 8, 0.76) 26%,
-        rgba(18, 11, 8, 0.36) 52%,
-        rgba(18, 11, 8, 0.06) 76%
+        180deg,
+        var(--spark-top-solid) 0,
+        var(--spark-top-solid) 64px,
+        var(--spark-top-fade) 180px
       ),
-      linear-gradient(0deg, rgba(12, 8, 5, 0.55) 0%, rgba(12, 8, 5, 0) 38%),
-      linear-gradient(180deg, rgba(12, 8, 5, 0.22), rgba(12, 8, 5, 0) 26%);
+      linear-gradient(
+        90deg,
+        rgba(20, 11, 7, 0.62) 0%,
+        rgba(20, 11, 7, 0.48) 28%,
+        rgba(20, 11, 7, 0.2) 55%,
+        rgba(20, 11, 7, 0) 78%
+      ),
+      linear-gradient(0deg, rgba(12, 8, 5, 0.32) 0%, rgba(12, 8, 5, 0) 28%);
+  }
+
+  html.dark-theme .spark__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        var(--spark-top-solid) 0,
+        var(--spark-top-solid) 64px,
+        var(--spark-top-fade) 180px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(18, 11, 8, 0.64) 0%,
+        rgba(18, 11, 8, 0.48) 26%,
+        rgba(18, 11, 8, 0.18) 54%,
+        rgba(18, 11, 8, 0) 76%
+      ),
+      linear-gradient(0deg, rgba(12, 8, 5, 0.36) 0%, rgba(12, 8, 5, 0) 28%);
   }
 
   .spark__inner {
@@ -178,7 +207,7 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
     height: 100%;
     max-width: 1120px;
     margin: 0 auto;
-    padding: clamp(2rem, 6vh, 4rem) clamp(1.5rem, 6vw, 4rem) clamp(3.5rem, 8vh, 5rem);
+    padding: clamp(5rem, 11vh, 7rem) clamp(1.5rem, 6vw, 4rem) clamp(3.5rem, 8vh, 5rem);
     box-sizing: border-box;
   }
 
@@ -249,7 +278,7 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0.01em;
-    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.38);
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
   }
 
   html[data-lang='en'] .spark__title {
@@ -261,11 +290,11 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
   .spark__subtitle {
     max-width: 36rem;
     margin: 0 0 2rem;
-    color: rgba(255, 248, 237, 0.86);
+    color: rgba(255, 248, 237, 0.92);
     font-size: clamp(0.98rem, 1.35vw, 1.08rem);
     line-height: 1.75;
     letter-spacing: 0.01em;
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
   }
 
   .spark__actions {
@@ -501,13 +530,41 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
 
     .spark__scrim {
       background:
-        linear-gradient(180deg, rgba(14, 9, 6, 0.34) 0%, rgba(14, 9, 6, 0.6) 48%, rgba(14, 9, 6, 0.86) 100%),
-        linear-gradient(90deg, rgba(14, 9, 6, 0.42), rgba(14, 9, 6, 0.05) 70%);
+        linear-gradient(
+          180deg,
+          var(--spark-top-solid) 0,
+          var(--spark-top-solid) 64px,
+          var(--spark-top-fade) 160px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(14, 9, 6, 0.16) 0%,
+          rgba(14, 9, 6, 0.38) 46%,
+          rgba(14, 9, 6, 0.74) 100%
+        ),
+        linear-gradient(90deg, rgba(14, 9, 6, 0.32), rgba(14, 9, 6, 0) 75%);
+    }
+
+    html.dark-theme .spark__scrim {
+      background:
+        linear-gradient(
+          180deg,
+          var(--spark-top-solid) 0,
+          var(--spark-top-solid) 64px,
+          var(--spark-top-fade) 160px
+        ),
+        linear-gradient(
+          180deg,
+          rgba(14, 9, 6, 0.2) 0%,
+          rgba(14, 9, 6, 0.44) 46%,
+          rgba(14, 9, 6, 0.8) 100%
+        ),
+        linear-gradient(90deg, rgba(14, 9, 6, 0.38), rgba(14, 9, 6, 0) 75%);
     }
 
     .spark__inner {
       justify-content: flex-end;
-      padding-top: 2rem;
+      padding-top: 4.5rem;
       padding-bottom: 4.25rem;
     }
 
