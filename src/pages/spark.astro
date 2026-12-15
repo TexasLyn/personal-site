@@ -70,8 +70,9 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
     </div>
   </main>
 
-  <dialog id='spark-api-dialog' class='spark__dialog'>
-    <div class='spark__dialog-card'>
+  <div id='spark-api-modal' class='spark__modal' hidden>
+    <div class='spark__backdrop' data-api-close></div>
+    <div class='spark__dialog-card' role='dialog' aria-modal='true'>
       <button class='spark__dialog-close' type='button' data-api-close aria-label='Close'>
         <span aria-hidden='true'>×</span>
       </button>
@@ -106,7 +107,7 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
         </a>
       </div>
     </div>
-  </dialog>
+  </div>
 </BaseLayout>
 
 <style is:global>
@@ -360,29 +361,42 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
     color: #f7cf8a;
   }
 
-  .spark__dialog {
-    width: min(92vw, 540px);
-    max-width: 540px;
-    max-height: calc(100svh - 2rem);
-    margin: auto;
-    padding: 0;
-    overflow: auto;
-    border: 0;
-    background: transparent;
-    color: #fff8ed;
+  .spark__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
   }
 
-  .spark__dialog::backdrop {
+  .spark__modal[hidden] {
+    display: none;
+  }
+
+  .spark__backdrop {
+    position: absolute;
+    inset: 0;
     background: rgba(8, 5, 3, 0.62);
     backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   .spark__dialog-card {
     position: relative;
+    z-index: 1;
+    width: min(100%, 540px);
+    max-height: calc(100svh - 2rem);
+    margin: 0;
     padding: 1.6rem;
+    overflow: auto;
+    box-sizing: border-box;
     border: 1px solid rgba(246, 197, 111, 0.28);
     border-radius: 0.75rem;
     background: #1b130e;
+    color: #fff8ed;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   }
 
@@ -577,15 +591,23 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
     }
   });
 
-  const dialog = document.querySelector<HTMLDialogElement>('#spark-api-dialog');
+  const modal = document.querySelector<HTMLElement>('#spark-api-modal');
+  const openModal = () => {
+    if (!modal) return;
+    modal.hidden = false;
+    modal.querySelector<HTMLElement>('[data-api-close]')?.focus();
+  };
+  const closeModal = () => {
+    if (modal) modal.hidden = true;
+  };
   document.querySelectorAll<HTMLElement>('[data-api-open]').forEach((el) => {
-    el.addEventListener('click', () => dialog?.showModal());
+    el.addEventListener('click', openModal);
   });
   document.querySelectorAll<HTMLElement>('[data-api-close]').forEach((el) => {
-    el.addEventListener('click', () => dialog?.close());
+    el.addEventListener('click', closeModal);
   });
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
   });
 
   const copyLabels = () =>
