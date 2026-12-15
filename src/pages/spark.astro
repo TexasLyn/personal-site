@@ -17,7 +17,14 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
 
 <BaseLayout title={zh.metaTitle} description={zh.metaDescription}>
   <main class='spark' data-gateway={gatewayBase} data-api-base={apiBase}>
-    <img class='spark__bg' src={asset('/images/hero-spark.jpg')} alt='' />
+    <img
+      class='spark__bg'
+      src={asset('/images/hero-spark.avif')}
+      alt=''
+      width='1600'
+      height='863'
+      fetchpriority='high'
+    />
     <div class='spark__scrim' aria-hidden='true'></div>
 
     <div class='spark__inner'>
