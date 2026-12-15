@@ -159,4 +159,24 @@ export const en: SiteContent = {
       },
     ],
   },
+
+  spark: {
+    metaTitle: "Texas's Spark",
+    metaDescription: 'Texas’s Spark — a quiet, unified gateway to the models you already use.',
+    eyebrow: "TEXAS'S SPARK",
+    kicker: 'We thought we were searching for the universe,',
+    titleHtml: 'in fact, it is we who are<br />how the universe thinks about itself.',
+    subtitle: 'One quiet entry point to the models you already use.',
+    actions: { console: 'Console', pricing: 'Model Square', api: 'API Access' },
+    apiDialog: {
+      title: 'API Access',
+      baseLabel: 'API Base URL',
+      hint: 'Create an API key in the console, then point your client at this base URL to call the connected models through an OpenAI-compatible API.',
+      consoleLink: 'Create a key in Console',
+      close: 'Close',
+    },
+    copy: 'Copy',
+    copied: 'Copied',
+    links: { home: 'Personal site', github: 'GitHub' },
+  },
 };

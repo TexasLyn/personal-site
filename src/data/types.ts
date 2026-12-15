@@ -116,4 +116,26 @@ export type SiteContent = {
     socials: SocialLink[];
     groups: { title: string; links: { label: string; href: string }[] }[];
   };
+
+  /** Texas’s Spark 网关首页（/spark/，可被 New API 自定义首页 iframe 嵌入） */
+  spark: {
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    kicker: string;
+    /** 可写 HTML */
+    titleHtml: string;
+    subtitle: string;
+    actions: { console: string; pricing: string; api: string };
+    apiDialog: {
+      title: string;
+      baseLabel: string;
+      hint: string;
+      consoleLink: string;
+      close: string;
+    };
+    copy: string;
+    copied: string;
+    links: { home: string; github: string };
+  };
 };

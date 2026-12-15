@@ -1,0 +1,631 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sites } from '../data/site';
+import { asset } from '../lib/asset';
+
+/**
+ * Texas’s Spark 网关首页（/spark/）。
+ * 设计沿用个人主页的 Hero：整屏照片 + 左对齐文案 + 少量按钮；
+ * 通过 New API「首页内容 URL」以 iframe 嵌入，读 postMessage 跟随主题和语言。
+ */
+const zh = sites.zh.spark;
+const en = sites.en.spark;
+const gatewayBase = (import.meta.env.PUBLIC_GATEWAY_URL ?? 'http://121.196.152.133:18443').replace(/\/+$/, '');
+const apiBase = `${gatewayBase}/v1`;
+const personalSite = 'https://texaslyn.github.io/personal-site/';
+---
+
+<BaseLayout title={zh.metaTitle} description={zh.metaDescription}>
+  <main class='spark' data-gateway={gatewayBase} data-api-base={apiBase}>
+    <img class='spark__bg' src={asset('/images/hero-spark.jpg')} alt='' />
+    <div class='spark__scrim' aria-hidden='true'></div>
+
+    <div class='spark__inner'>
+      <div class='spark__copy spark__copy--zh'>
+        <span class='spark__eyebrow'>{zh.eyebrow}</span>
+        <p class='spark__kicker'>{zh.kicker}</p>
+        <h1 class='spark__title' set:html={zh.titleHtml} />
+        <p class='spark__subtitle'>{zh.subtitle}</p>
+        <div class='spark__actions'>
+          <a class='spark__btn spark__btn--primary' href={`${gatewayBase}/dashboard`} target='_top'>
+            {zh.actions.console}
+          </a>
+          <a class='spark__btn' href={`${gatewayBase}/pricing`} target='_top'>
+            {zh.actions.pricing}
+          </a>
+          <button class='spark__btn' type='button' data-api-open>{zh.actions.api}</button>
+        </div>
+      </div>
+
+      <div class='spark__copy spark__copy--en'>
+        <span class='spark__eyebrow'>{en.eyebrow}</span>
+        <p class='spark__kicker'>{en.kicker}</p>
+        <h1 class='spark__title' set:html={en.titleHtml} />
+        <p class='spark__subtitle'>{en.subtitle}</p>
+        <div class='spark__actions'>
+          <a class='spark__btn spark__btn--primary' href={`${gatewayBase}/dashboard`} target='_top'>
+            {en.actions.console}
+          </a>
+          <a class='spark__btn' href={`${gatewayBase}/pricing`} target='_top'>
+            {en.actions.pricing}
+          </a>
+          <button class='spark__btn' type='button' data-api-open>{en.actions.api}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class='spark__meta'>
+      <span>Texas’s Spark</span>
+      <span class='spark__meta-links'>
+        <a href='https://github.com/TexasLyn' target='_blank' rel='noopener'>
+          <span class='i18n-zh'>{zh.links.github}</span>
+          <span class='i18n-en'>{en.links.github}</span>
+        </a>
+        <span aria-hidden='true'>·</span>
+        <a href={personalSite} target='_blank' rel='noopener'>
+          <span class='i18n-zh'>{zh.links.home}</span>
+          <span class='i18n-en'>{en.links.home}</span>
+        </a>
+      </span>
+    </div>
+  </main>
+
+  <dialog id='spark-api-dialog' class='spark__dialog'>
+    <div class='spark__dialog-card'>
+      <button class='spark__dialog-close' type='button' data-api-close aria-label='Close'>
+        <span aria-hidden='true'>×</span>
+      </button>
+
+      <div class='spark__copy spark__copy--zh'>
+        <h2 class='spark__dialog-title'>{zh.apiDialog.title}</h2>
+        <p class='spark__dialog-hint'>{zh.apiDialog.hint}</p>
+        <div class='spark__field-label'>{zh.apiDialog.baseLabel}</div>
+        <div class='spark__endpoint'>
+          <code>{apiBase}</code>
+          <button class='spark__copy-btn' type='button' data-copy-url={apiBase}>
+            <span data-copy-label>{zh.copy}</span>
+          </button>
+        </div>
+        <a class='spark__btn spark__btn--primary spark__dialog-link' href={`${gatewayBase}/dashboard`} target='_top'>
+          {zh.apiDialog.consoleLink}
+        </a>
+      </div>
+
+      <div class='spark__copy spark__copy--en'>
+        <h2 class='spark__dialog-title'>{en.apiDialog.title}</h2>
+        <p class='spark__dialog-hint'>{en.apiDialog.hint}</p>
+        <div class='spark__field-label'>{en.apiDialog.baseLabel}</div>
+        <div class='spark__endpoint'>
+          <code>{apiBase}</code>
+          <button class='spark__copy-btn' type='button' data-copy-url={apiBase}>
+            <span data-copy-label>{en.copy}</span>
+          </button>
+        </div>
+        <a class='spark__btn spark__btn--primary spark__dialog-link' href={`${gatewayBase}/dashboard`} target='_top'>
+          {en.apiDialog.consoleLink}
+        </a>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<style is:global>
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html,
+  body {
+    background-color: #fff;
+  }
+
+  /* 顶部 64px 留给 New API 顶栏，颜色与 New API 的 light/dark 背景保持一致 */
+  html.dark-theme,
+  html.dark-theme body {
+    background-color: oklch(0.235 0 0);
+  }
+</style>
+
+<style>
+  .spark {
+    position: relative;
+    margin-top: 64px;
+    height: calc(100svh - 64px);
+    min-height: 540px;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff8ed;
+    font-family: var(--body-font);
+    background: #1a120e;
+  }
+
+  .spark__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 58% 52%;
+    z-index: 0;
+  }
+
+  .spark__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(18, 11, 8, 0.9) 0%,
+        rgba(18, 11, 8, 0.76) 26%,
+        rgba(18, 11, 8, 0.36) 52%,
+        rgba(18, 11, 8, 0.06) 76%
+      ),
+      linear-gradient(0deg, rgba(12, 8, 5, 0.55) 0%, rgba(12, 8, 5, 0) 38%),
+      linear-gradient(180deg, rgba(12, 8, 5, 0.22), rgba(12, 8, 5, 0) 26%);
+  }
+
+  .spark__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vh, 4rem) clamp(1.5rem, 6vw, 4rem) clamp(3.5rem, 8vh, 5rem);
+    box-sizing: border-box;
+  }
+
+  .spark__copy--en {
+    display: none;
+    max-width: 860px;
+  }
+
+  .i18n-en {
+    display: none;
+  }
+
+  html[data-lang='en'] .spark__copy--zh {
+    display: none;
+  }
+
+  html[data-lang='en'] .spark__copy--en {
+    display: block;
+  }
+
+  html[data-lang='en'] .i18n-zh {
+    display: none;
+  }
+
+  html[data-lang='en'] .i18n-en {
+    display: inline;
+  }
+
+  .spark__copy {
+    max-width: 700px;
+  }
+
+  .spark__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #f7cf8a;
+    font-family: var(--title-font);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .spark__eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: rgba(247, 207, 138, 0.8);
+  }
+
+  .spark__kicker {
+    margin: 0.95rem 0 0.3rem;
+    color: rgba(255, 248, 237, 0.94);
+    font-family: var(--title-font);
+    font-size: clamp(1rem, 1.7vw, 1.18rem);
+    font-weight: 600;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .spark__title {
+    margin: 0 0 1.15rem;
+    color: #fff8ed;
+    font-family: var(--title-font);
+    font-size: clamp(2rem, min(5.2vw, 6.6vh), 3.65rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 22px rgba(0, 0, 0, 0.38);
+  }
+
+  html[data-lang='en'] .spark__title {
+    max-width: 760px;
+    font-size: clamp(1.55rem, min(4vw, 5vh), 2.85rem);
+    line-height: 1.24;
+  }
+
+  .spark__subtitle {
+    max-width: 36rem;
+    margin: 0 0 2rem;
+    color: rgba(255, 248, 237, 0.86);
+    font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+    line-height: 1.75;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .spark__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .spark__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.78rem 1.35rem;
+    border: 1px solid rgba(255, 248, 237, 0.52);
+    border-radius: 0.375rem;
+    background: rgba(20, 13, 9, 0.3);
+    color: #fff8ed;
+    font-family: var(--body-font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .spark__btn:hover {
+    border-color: #fff8ed;
+    background: rgba(255, 248, 237, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .spark__btn:focus-visible {
+    outline: 2px solid #f7cf8a;
+    outline-offset: 3px;
+  }
+
+  .spark__btn--primary {
+    border-color: #f6c56f;
+    background: #f6c56f;
+    color: #24170a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.26);
+  }
+
+  .spark__btn--primary:hover {
+    border-color: #ffda94;
+    background: #ffda94;
+    color: #1c1207;
+  }
+
+  .spark__meta {
+    position: absolute;
+    bottom: clamp(1rem, 2.4vh, 1.6rem);
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1120px;
+    padding: 0 clamp(1.5rem, 6vw, 4rem);
+    box-sizing: border-box;
+    transform: translateX(-50%);
+    color: rgba(255, 248, 237, 0.62);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .spark__meta-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .spark__meta a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .spark__meta a:hover {
+    color: #f7cf8a;
+  }
+
+  .spark__dialog {
+    width: min(92vw, 540px);
+    max-width: 540px;
+    max-height: calc(100svh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    background: transparent;
+    color: #fff8ed;
+  }
+
+  .spark__dialog::backdrop {
+    background: rgba(8, 5, 3, 0.62);
+    backdrop-filter: blur(4px);
+  }
+
+  .spark__dialog-card {
+    position: relative;
+    padding: 1.6rem;
+    border: 1px solid rgba(246, 197, 111, 0.28);
+    border-radius: 0.75rem;
+    background: #1b130e;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  .spark__dialog-close {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: rgba(255, 248, 237, 0.6);
+    font-size: 1.45rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .spark__dialog-close:hover {
+    background: rgba(255, 248, 237, 0.08);
+    color: #fff8ed;
+  }
+
+  .spark__dialog-title {
+    margin: 0 2rem 0.5rem 0;
+    color: #fff8ed;
+    font-family: var(--title-font);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .spark__dialog-hint {
+    margin: 0 0 1.2rem;
+    color: rgba(255, 248, 237, 0.72);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .spark__field-label {
+    margin-bottom: 0.4rem;
+    color: #f7cf8a;
+    font-family: var(--mono-font);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .spark__endpoint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.6rem 0.55rem 0.8rem;
+    border: 1px solid rgba(255, 248, 237, 0.12);
+    border-radius: 0.375rem;
+    background: rgba(255, 248, 237, 0.05);
+  }
+
+  .spark__endpoint code {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #fff8ed;
+    font-family: var(--mono-font);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .spark__copy-btn {
+    flex-shrink: 0;
+    padding: 0.38rem 0.65rem;
+    border: 1px solid rgba(255, 248, 237, 0.24);
+    border-radius: 0.3rem;
+    background: transparent;
+    color: rgba(255, 248, 237, 0.85);
+    font-family: var(--body-font);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .spark__copy-btn:hover {
+    border-color: rgba(255, 248, 237, 0.55);
+    background: rgba(255, 248, 237, 0.1);
+  }
+
+  .spark__dialog-link {
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 720px) {
+    .spark__bg {
+      object-position: 64% 50%;
+    }
+
+    .spark__scrim {
+      background:
+        linear-gradient(180deg, rgba(14, 9, 6, 0.34) 0%, rgba(14, 9, 6, 0.6) 48%, rgba(14, 9, 6, 0.86) 100%),
+        linear-gradient(90deg, rgba(14, 9, 6, 0.42), rgba(14, 9, 6, 0.05) 70%);
+    }
+
+    .spark__inner {
+      justify-content: flex-end;
+      padding-top: 2rem;
+      padding-bottom: 4.25rem;
+    }
+
+    .spark__copy {
+      max-width: 100%;
+    }
+
+    .spark__title {
+      font-size: clamp(1.7rem, 7.4vw, 2.55rem);
+    }
+
+    html[data-lang='en'] .spark__title {
+      font-size: clamp(1.4rem, 6vw, 2.05rem);
+    }
+
+    .spark__subtitle {
+      margin-bottom: 1.5rem;
+    }
+
+    .spark__actions {
+      gap: 0.65rem;
+    }
+
+    .spark__btn {
+      padding: 0.72rem 1.1rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-height: 620px) {
+    .spark__meta {
+      display: none;
+    }
+
+    .spark__inner {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spark__btn,
+    .spark__meta a,
+    .spark__copy-btn,
+    .spark__dialog-close {
+      transition: none;
+    }
+
+    .spark__btn:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const main = document.querySelector<HTMLElement>('.spark');
+  const gateway = main?.dataset.gateway ?? 'http://121.196.152.133:18443';
+  const gatewayOrigin = new URL(gateway).origin;
+
+  let currentLang: 'zh' | 'en' = root.dataset.lang === 'en' ? 'en' : 'zh';
+
+  const applyTheme = (mode: string) => {
+    root.classList.toggle('dark-theme', mode === 'dark');
+  };
+
+  const applyLang = (lang: string) => {
+    currentLang = lang.toLowerCase().startsWith('en') ? 'en' : 'zh';
+    root.dataset.lang = currentLang;
+  };
+
+  // New API 的 iframe 会 postMessage { themeMode, lang }；只接受网关来源的消息
+  window.addEventListener('message', (event) => {
+    if (event.origin !== gatewayOrigin) return;
+    const data = event.data;
+    if (!data || typeof data !== 'object') return;
+    if (data.themeMode === 'dark' || data.themeMode === 'light') {
+      applyTheme(data.themeMode);
+    }
+    if (typeof data.lang === 'string') {
+      applyLang(data.lang);
+    }
+  });
+
+  const dialog = document.querySelector<HTMLDialogElement>('#spark-api-dialog');
+  document.querySelectorAll<HTMLElement>('[data-api-open]').forEach((el) => {
+    el.addEventListener('click', () => dialog?.showModal());
+  });
+  document.querySelectorAll<HTMLElement>('[data-api-close]').forEach((el) => {
+    el.addEventListener('click', () => dialog?.close());
+  });
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  const copyLabels = () =>
+    currentLang === 'en' ? { copy: 'Copy', copied: 'Copied' } : { copy: '复制', copied: '已复制' };
+
+  const copyText = async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      /* fall through to execCommand */
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-url]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const { copy, copied } = copyLabels();
+      const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+      const ok = await copyText(btn.dataset.copyUrl ?? '');
+      if (label) label.textContent = ok ? copied : copy;
+      if (ok) {
+        window.setTimeout(() => {
+          if (label) label.textContent = copyLabels().copy;
+        }, 1600);
+      }
+    });
+  });
+</script>

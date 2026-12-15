@@ -158,4 +158,24 @@ export const zh: SiteContent = {
       },
     ],
   },
+
+  spark: {
+    metaTitle: "Texas's Spark",
+    metaDescription: 'Texas’s Spark — 简洁统一的 AI 模型网关入口。',
+    eyebrow: "TEXAS'S SPARK",
+    kicker: '我们以为自己在寻找宇宙，',
+    titleHtml: '其实，我们才是<br />宇宙思考自己的方式。',
+    subtitle: '一个入口，连接你已在使用的模型。',
+    actions: { console: '进入控制台', pricing: '模型广场', api: 'API 接入' },
+    apiDialog: {
+      title: 'API 接入',
+      baseLabel: 'API Base URL',
+      hint: '在控制台创建 API 密钥后，将 Base URL 指向这里，即可用 OpenAI 兼容接口调用已接入的模型。',
+      consoleLink: '去控制台创建密钥',
+      close: '关闭',
+    },
+    copy: '复制',
+    copied: '已复制',
+    links: { home: '个人主页', github: 'GitHub' },
+  },
 };
