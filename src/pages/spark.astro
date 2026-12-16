@@ -10,7 +10,7 @@ import { asset } from '../lib/asset';
  */
 const zh = sites.zh.spark;
 const en = sites.en.spark;
-const gatewayBase = (import.meta.env.PUBLIC_GATEWAY_URL ?? 'http://121.196.152.133:18443').replace(/\/+$/, '');
+const gatewayBase = (import.meta.env.PUBLIC_GATEWAY_URL ?? 'https://spark.texaslyn.xyz').replace(/\/+$/, '');
 const apiBase = `${gatewayBase}/v1`;
 const personalSite = 'https://texaslyn.github.io/personal-site/';
 ---
@@ -628,7 +628,7 @@ const personalSite = 'https://texaslyn.github.io/personal-site/';
 <script>
   const root = document.documentElement;
   const main = document.querySelector<HTMLElement>('.spark');
-  const gateway = main?.dataset.gateway ?? 'http://121.196.152.133:18443';
+  const gateway = main?.dataset.gateway ?? 'https://spark.texaslyn.xyz';
   const gatewayOrigin = new URL(gateway).origin;
 
   let currentLang: 'zh' | 'en' = root.dataset.lang === 'en' ? 'en' : 'zh';
