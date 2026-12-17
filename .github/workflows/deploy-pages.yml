@@ -1,9 +1,8 @@
 name: Deploy to GitHub Pages
 
 on:
-  # 推送到 main 就重新构建发布；也可以在 Actions 页面手动触发
-  push:
-    branches: [main]
+  # 主部署链路已切换为 Cloudflare Pages 的 GitHub 集成（push main 自动构建部署）；
+  # 本工作流仅保留为 GitHub Pages 手动备用，避免每次 push 重复构建。
   workflow_dispatch:
 
 # 允许 job 克隆仓库并创建 Pages 部署

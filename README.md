@@ -117,3 +117,13 @@ legacy/v1-astro/              ← 第一版 Astro 代码，已停用
 - 依赖 `scrollreveal` 是 GPL-3.0 授权，介意的话可以换成本地写的滚动入场动画
 - 图片走 `public/` 原样输出，不做压缩；要自动压缩转 WebP 可以改用 `astro:assets`
 - 没有搜索、没有 RSS、没有文章列表分页（文章多了需要加）
+
+## 部署
+
+- **主站**：`https://texaslyn.xyz`（Cloudflare Pages 项目 `texaslyn-home`，原生 GitHub 集成）。
+  推送到 `main` 后由 Cloudflare 自动执行 `npm run build`，发布 `dist/`；预览构建见每个部署的 `https://<hash>.texaslyn-home.pages.dev`。
+  构建环境变量：`NODE_VERSION=22`；Astro 配置里 `site = https://texaslyn.xyz`、部署在根路径（不再有 `base`）。
+- **GitHub Pages（备用）**：`.github/workflows/deploy-pages.yml` 已改为仅 `workflow_dispatch` 手动触发，不再随 push 构建。
+  如需手动发布 GitHub Pages 副本，临时把 `astro.config.mjs` 的 `SITE` 改回 `https://texaslyn.github.io` 并加 `base: '/personal-site'` 后手动运行该工作流。
+- **Spark 网关首页**：`spark.texaslyn.xyz` 使用独立 Pages 项目 `spark-texaslyn`（见 `~/projects/texaslyn-xyz/REPORT.md` §8），其首页由 `src/pages/spark.astro` 构建后经脚本同步。
+- `www.texaslyn.xyz` 由 Cloudflare 区域级 Redirect Rule 301 到 `texaslyn.xyz`（保留路径与查询参数）。

@@ -1,13 +1,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 修改为你的 GitHub Pages 域名
-export const SITE = 'https://texaslyn.github.io';
+// 正式站点域名（Cloudflare Pages 自定义域，部署在根路径）
+export const SITE = 'https://texaslyn.xyz';
 
 export default defineConfig({
   site: SITE,
-  // 加上这一行：对应你的 GitHub 仓库名，解决 404 问题
-  base: '/personal-site',
+  // 部署在 texaslyn.xyz 根路径；GitHub Pages 的 /personal-site 子路径部署已改为手动备用
+
   // 关掉遥测：否则 Astro 会往 ~/Library/Preferences/astro 写文件
   telemetry: false,
   integrations: [sitemap()],
